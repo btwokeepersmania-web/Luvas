@@ -97,7 +97,7 @@ const Header = () => {
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-9 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled || isMenuOpen
             ? 'bg-gray-950/90 backdrop-blur-md border-b border-yellow-500/20' 
             : 'bg-transparent'
@@ -232,7 +232,7 @@ const Header = () => {
               closed: { opacity: 0, height: 0, transitionEnd: { display: 'none' } }
             }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden bg-gray-950/95 backdrop-blur-xl fixed inset-0 top-[76px]"
+            className="md:hidden bg-gray-950/95 backdrop-blur-xl fixed inset-0 top-[112px]"
           >
             <div className="container mx-auto px-4 pt-8 flex flex-col space-y-6">
               {menuItems.map((item) => (
