@@ -2,7 +2,6 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header.jsx';
-import BlackFridayBar from '@/components/BlackFridayBar.jsx';
 import Footer from '@/components/Footer.jsx';
 import { Toaster } from '@/components/ui/toaster.jsx';
 import { ShopifyProvider } from '@/context/ShopifyContext.jsx';
@@ -85,7 +84,6 @@ const AppContent = () => {
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </Helmet>
       <ScrollToTop />
-      <BlackFridayBar />
       <Header />
       <main className="min-h-screen section-bg text-white selection:bg-yellow-400 selection:text-black overflow-x-hidden">
         <ErrorBoundary>
