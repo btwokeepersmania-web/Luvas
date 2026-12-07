@@ -11,7 +11,7 @@ const WhatsAppChat = () => {
   //dados reais aqui
   const agentName = "BTWO KEEPERS MANIA";
   const agentPhotoUrl = "https://media-bsb1-1.cdn.whatsapp.net/v/t61.24694-24/510802218_758568533498935_635495657118359847_n.jpg?ccb=11-4&oh=01_Q5Aa2gFtZxhOf_fizFZuhQ3HaVKx_MB4gx_XPifVJ3B-EXdBpw&oe=68CC4998&_nc_sid=5e03e0&_nc_cat=109"; // Substitua pela sua URL
-  const phoneNumber = "+447497239237"; 
+  const phoneNumber = "+447518368664"; 
 
   const handleSendMessage = (e) => {
     e.preventDefault();
