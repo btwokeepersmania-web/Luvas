@@ -73,7 +73,7 @@ const Contact = () => {
 
   const contactInfo = [
     { icon: Mail, label: t('contact.info.email.label'), value: 'btwokeepersmania@gmail.com', href: 'mailto:btwokeepersmania@gmail.com' },
-    { icon: Phone, label: t('contact.info.phone.label'), value: '+44 7535 433489', href: 'tel:+447535433489' },
+    { icon: Phone, label: t('contact.info.phone.label'), value: '+44 7518 368664', href: 'tel:+447518368664' },
     { icon: MapPin, label: t('contact.info.location.label'), value: 'B2 GK Gloves, 10 Wigley St, Manchester M12 5BA, United Kingdom', href: 'https://www.google.com/maps/dir//10+Wigley+St,+Manchester+M12+5BA,+United+Kingdom/@53.4703821,-2.2873016,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x487bb10a51207f25:0x7529e7a0dfd4e08c!2m2!1d-2.2049016!2d53.4704104?hl=en&entry=ttu&g_ep=EgoyMDI1MDkwMy4wIKXMDSoASAFQAw%3D%3D' }
   ];
 
