@@ -103,6 +103,9 @@ const Header = () => {
             : 'bg-transparent'
         }`}
       >
+        <div className="flex h-8 items-center justify-center bg-[#D4AF37] px-2 text-center text-[11px] font-bold uppercase tracking-wide text-black sm:text-xs md:text-sm">
+          UK — ORDER BY FRI 18 DEC FOR CHRISTMAS DELIVERY
+        </div>
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <Link to="/" className="flex items-center space-x-3 flex-shrink-0 min-w-0">
