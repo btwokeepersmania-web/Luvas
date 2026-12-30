@@ -120,7 +120,7 @@ const Cart = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsCartOpen(false)}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60]"
           />
 
           <motion.div
@@ -129,7 +129,7 @@ const Cart = () => {
             animate={isCheckingOut ? "checkingOut" : "animate"}
             exit="exit"
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed right-0 top-0 h-full w-full max-w-md bg-gray-950 border-l border-yellow-500/20 z-50 flex flex-col"
+            className="fixed right-0 top-0 h-full w-full max-w-md bg-gray-950 border-l border-yellow-500/20 z-[61] flex flex-col"
           >
             <div className="flex items-center justify-between p-6 border-b border-yellow-500/20">
               <div className="flex items-center space-x-2">

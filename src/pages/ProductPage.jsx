@@ -76,9 +76,9 @@ const ProductPage = () => {
         }
 
         (fetchedProduct.options || []).forEach((option) => {
-          if (!initialOptions[option.name]) {
-            initialOptions[option.name] = option.values?.[0];
-          }
+          const isOriginalOption = ['aqua','fauna','mico'].includes(String(handle).toLowerCase()) && option.values?.some((v)=>normalizeValue(v)==='original');
+          if (isOriginalOption) initialOptions[option.name] = option.values.find((v)=>normalizeValue(v)==='original');
+          else if (!initialOptions[option.name]) initialOptions[option.name] = option.values?.[0];
         });
 
         setProduct(fetchedProduct);
@@ -225,7 +225,8 @@ const ProductPage = () => {
         }
 
         const fallbackVariant = firstAvailableByOption.get(`${normalizeValue(optionName)}|${normalizeValue(value)}`);
-        if (fallbackVariant) {
+        const fallbackBreaksOriginal = ['aqua','fauna','mico'].includes(String(handle).toLowerCase()) && fallbackVariant?.selectedOptions?.some((opt)=>options.some((o)=>o.name===opt.name && o.values?.some((v)=>normalizeValue(v)==='original')) && normalizeValue(opt.value)!=='original');
+        if (fallbackVariant && !fallbackBreaksOriginal) {
           const mapped = {};
           fallbackVariant.selectedOptions.forEach((opt) => {
             mapped[opt.name] = opt.value;
@@ -236,14 +237,16 @@ const ProductPage = () => {
         return next;
       });
     },
-    [variantMap, buildVariantKey, firstAvailableByOption, variantHasStock]
+    [variantMap, buildVariantKey, firstAvailableByOption, variantHasStock, handle, options]
   );
 
+  const isOriginalOnlyGlove = ['aqua','fauna','mico'].includes(String(handle).toLowerCase());
   const hasCustomizationOptions = useMemo(() => {
+    if (isOriginalOnlyGlove) return false;
     return product?.metafields?.some(
       (metafield) => metafield && metafield.namespace === 'optionize' && metafield.key === 'product_options'
     );
-  }, [product]);
+  }, [product, isOriginalOnlyGlove]);
 
   const customizationFields = useMemo(() => {
     if (!hasCustomizationOptions) return [];
@@ -635,7 +638,7 @@ const ProductPage = () => {
             </motion.div>
             <p className="text-sm text-gray-400 mb-4">{t('product.taxAndShipping')}</p>
             <div className="mb-6 rounded-lg border border-yellow-500/30 bg-gray-900 p-4 text-sm text-gray-200 space-y-2">
-              <p><strong className="text-yellow-400">UK price split:</strong> Sizes 4–6 £49.99 · Adults 7–11 £53.99 · Personalised name or number £61.98 · Name + number £68.98.</p>
+              <p><strong className="text-yellow-400">UK price split:</strong> Sizes 4–6 £49.99 · Adults 7–11 £53.99.</p>
               <p>★★★★★ Trustpilot 4.9/5 · 85 reviews · Google Great — Top Quality Store (Dec 2026).</p>
               <p>Worldwide shipping from Manchester. Delivery and returns are confirmed at checkout; see <Link className="text-yellow-400 underline" to="/return-policy">returns policy</Link>.</p>
               <details><summary className="cursor-pointer font-bold text-white">Size help — measure before you buy</summary><p className="mt-2">Measure from wrist crease to middle-fingertip and around the palm. Between sizes or unsure? Message SIZE on WhatsApp business +44 7518 368664 and we will help choose.</p></details>
@@ -643,7 +646,7 @@ const ProductPage = () => {
             </div>
 
             <div className="space-y-6 mb-8">
-              {options.map((option) => {
+              {options.filter((option)=>!(isOriginalOnlyGlove && option.values?.some((v)=>normalizeValue(v)==='original'))).map((option) => {
                 const optionNameNorm = normalizeValue(option.name);
                 const optionValuesInfo = optionValueInfo.get(optionNameNorm);
 
@@ -673,7 +676,7 @@ const ProductPage = () => {
                                 !isAvailable && 'text-gray-600 border-gray-800 bg-gray-900/50 cursor-not-allowed'
                               )}
                             >
-                              {value}
+                              {String(value)==='11' && !isAvailable ? '11 · Sold out' : value}
                             </Button>
                             {!isAvailable && (
                               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -688,6 +691,9 @@ const ProductPage = () => {
                 );
               })}
 
+              {isOriginalOnlyGlove && options.some((o)=>o.values?.map(String).includes('11')) && (
+                <p className="text-sm text-gray-300">Size 11 sold out? <a className="font-bold text-green-400 underline" href={`https://wa.me/447518368664?text=${encodeURIComponent(`BACK IN STOCK ${product.title} size 11`)}`} target="_blank" rel="noreferrer">WhatsApp back-in-stock alert</a></p>
+              )}
               {hasCustomizationOptions && (
                 <>
                   <div>

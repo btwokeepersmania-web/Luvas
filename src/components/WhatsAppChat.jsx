@@ -11,7 +11,7 @@ const WhatsAppChat = () => {
   //dados reais aqui
   const agentName = "BTWO KEEPERS MANIA";
   const agentPhotoUrl = "https://media-bsb1-1.cdn.whatsapp.net/v/t61.24694-24/510802218_758568533498935_635495657118359847_n.jpg?ccb=11-4&oh=01_Q5Aa2gFtZxhOf_fizFZuhQ3HaVKx_MB4gx_XPifVJ3B-EXdBpw&oe=68CC4998&_nc_sid=5e03e0&_nc_cat=109"; // Substitua pela sua URL
-  const phoneNumber = "+447497239237"; 
+  const phoneNumber = "447518368664";
 
   const handleSendMessage = (e) => {
     e.preventDefault();
@@ -20,17 +20,17 @@ const WhatsAppChat = () => {
     // Constrói o link do WhatsApp com a mensagem
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-    
+
     // Abre a conversa em uma nova aba
     window.open(whatsappUrl, '_blank');
-    
+
     // Fecha o chat e limpa a mensagem
     setIsChatOpen(false);
     setMessage('');
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-24 right-6 z-40 md:bottom-6">
       {/* Botão flutuante para abrir o chat */}
       <motion.button
         onClick={() => setIsChatOpen(!isChatOpen)}
@@ -57,7 +57,7 @@ const WhatsAppChat = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 50 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="fixed bottom-24 right-6 w-80 h-[450px] bg-gray-900 rounded-xl shadow-2xl overflow-hidden flex flex-col"
+            className="fixed bottom-44 right-6 w-80 md:bottom-24 h-[450px] bg-gray-900 rounded-xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Cabeçalho do Chat */}
             <div className="bg-green-600 p-4 flex items-center justify-between">
@@ -92,7 +92,7 @@ const WhatsAppChat = () => {
                 placeholder={t('whatsapp.placeholder')}
                 className="flex-grow bg-transparent text-white text-sm placeholder:text-gray-500 focus:outline-none"
               />
-              <motion.button 
+              <motion.button
                 type="submit"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
