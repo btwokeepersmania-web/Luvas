@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets/|Videos/|hero/|icons/|logo/|favicon.ico).*)", "destination": "/index.html" }
+  ]
+}
