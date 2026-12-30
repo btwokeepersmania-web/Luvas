@@ -12,6 +12,7 @@ import * as cartMutations from '@/lib/shopify/mutations/cart.js';
 import * as customerMutations from '@/lib/shopify/mutations/customer.js';
 
 const ShopifyContext = createContext();
+const responseCache = new Map();
 
 export const useShopify = () => {
   const context = useContext(ShopifyContext);
@@ -70,11 +71,27 @@ export const ShopifyProvider = ({ children }) => {
         country: resolvedCountry.isoCode,
         language: resolvedLanguage.isoCode,
       };
-      return await client.request(query, contextVariables);
+      const cacheKey = JSON.stringify([String(query), contextVariables]);
+      if (responseCache.has(cacheKey)) return responseCache.get(cacheKey);
+      let lastError;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const result = await client.request(query, contextVariables);
+          responseCache.set(cacheKey, result);
+          return result;
+        } catch (err) {
+          lastError = err;
+          const status = err.response?.status || err.status;
+          const message = String(err.response?.errors?.[0]?.message || err.message || '');
+          const retryable = status === 429 || status >= 500 || /rate|network|fetch|timeout/i.test(message);
+          if (!retryable || attempt === 2) break;
+          await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+        }
+      }
+      throw lastError;
     } catch (err) {
       console.error('Shopify API Error:', err);
-      const errorMessage = err.response?.errors?.[0]?.message || err.message;
-      throw new Error(errorMessage);
+      throw new Error('Shop data is temporarily unavailable. Please retry.');
     }
   }, [client, resolvedCountry?.isoCode, resolvedLanguage?.isoCode]);
 
@@ -92,14 +109,17 @@ export const ShopifyProvider = ({ children }) => {
       setLoading(true);
       setError(null);
       try {
-        const [fetchedShopInfo, fetchedProducts, fetchedCollections] = await Promise.all([
+        const [shopResult, productsResult, collectionsResult] = await Promise.allSettled([
           fetchShopInfo(shopifyFetch),
           fetchProducts(shopifyFetch),
           fetchCollections(shopifyFetch)
         ]);
-        setShopInfo(fetchedShopInfo);
-        setProducts(fetchedProducts);
-        setCollections(fetchedCollections);
+        if (shopResult.status === 'fulfilled') setShopInfo(shopResult.value);
+        if (productsResult.status === 'fulfilled') setProducts(productsResult.value);
+        if (collectionsResult.status === 'fulfilled') setCollections(collectionsResult.value);
+        if ([shopResult, productsResult, collectionsResult].every((r) => r.status === 'rejected')) {
+          throw new Error('Shop data is temporarily unavailable. Please retry.');
+        }
       } catch (err) {
         setError(err.message);
       } finally {

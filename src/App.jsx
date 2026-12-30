@@ -76,6 +76,8 @@ const AppContent = () => {
         <meta property="og:title" content={`${siteTitle} - Professional Goalkeeper Gloves`} />
         <meta property="og:description" content={siteDescription} />
         <meta property="og:type" content="website" />
+        <link rel="canonical" href={`https://www.b2keeperworld.com${location.pathname}`} />
+        <meta property="og:url" content={`https://www.b2keeperworld.com${location.pathname}`} />
         {faviconUrl && <link rel="icon" href={faviconUrl} />}
 
         {/* Performance: preconnect to fonts and CDNs used */}

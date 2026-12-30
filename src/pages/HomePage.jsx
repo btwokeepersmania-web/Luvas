@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import Hero from '@/components/Hero.jsx';
+import TrustBar from '@/components/TrustBar.jsx';
 import Collections from '@/components/Collections.jsx';
 import About from '@/components/About.jsx';
 import Reviews from '@/components/Reviews.jsx';
@@ -24,9 +25,12 @@ const HomePage = () => {
         <title>{pageTitle}</title>
         {metaDescription && <meta name="description" content={metaDescription} />}
         <meta property="og:title" content={pageTitle} />
+        <link rel="canonical" href="https://www.b2keeperworld.com/" />
+        <meta property="og:url" content="https://www.b2keeperworld.com/" />
         {metaDescription && <meta property="og:description" content={metaDescription} />}
       </Helmet>
       <Hero />
+      <TrustBar />
       <Collections />
       <About />
       <Reviews />

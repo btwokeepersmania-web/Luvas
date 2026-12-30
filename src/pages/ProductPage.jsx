@@ -12,6 +12,7 @@ import { buildMetaDescription, buildPageTitle } from '@/lib/seo.js';
 import { cn } from '@/lib/utils.js';
 import { useTranslation } from 'react-i18next';
 import YouMayAlsoLike from '@/components/YouMayAlsoLike.jsx';
+import TrustBar from '@/components/TrustBar.jsx';
 
 const normalizeValue = (value) => String(value ?? '').trim().toLowerCase();
 
@@ -489,8 +490,9 @@ const ProductPage = () => {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-gray-950 text-center px-4">
-        <h1 className="text-3xl font-bold text-red-500 mb-4">{error}</h1>
-        <Link to="/"><Button className="bg-yellow-500 hover:bg-yellow-600 text-black">{t('Back to Home')}</Button></Link>
+        <h1 className="text-3xl font-bold text-white mb-4">This glove is temporarily unavailable to load</h1>
+        <p className="text-gray-300 mb-6">Sizes 4–6 £49.99 · Adults 7–11 £53.99 · Trustpilot 4.9/5 · 85 reviews</p>
+        <div className="flex flex-wrap justify-center gap-3"><Button onClick={() => window.location.reload()} className="bg-yellow-500 hover:bg-yellow-600 text-black">Retry</Button><Link to="/shop"><Button variant="outline" className="border-yellow-500 text-yellow-400">Shop all gloves</Button></Link><a href="https://wa.me/447518368664?text=SIZE" target="_blank" rel="noreferrer"><Button variant="outline" className="border-green-500 text-green-400">WhatsApp SIZE help</Button></a></div>
       </div>
     );
   }
@@ -520,8 +522,12 @@ const ProductPage = () => {
         <meta property="og:title" content={pageTitle} />
         {metaDescription && <meta property="og:description" content={metaDescription} />}
         {ogImage && <meta property="og:image" content={ogImage} />}
+        <link rel="canonical" href={`https://www.b2keeperworld.com/products/${handle}`} />
+        <meta property="og:url" content={`https://www.b2keeperworld.com/products/${handle}`} />
+        <meta property="og:type" content="product" />
       </Helmet>
-      <div className="container mx-auto px-4 pt-32 pb-20">
+      <div className="pt-24"><TrustBar /></div>
+      <div className="container mx-auto px-4 pt-10 pb-24 md:pb-20">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -627,7 +633,14 @@ const ProductPage = () => {
                 </span>
               )}
             </motion.div>
-            <p className="text-sm text-gray-400 mb-6">{t('product.taxAndShipping')}</p>
+            <p className="text-sm text-gray-400 mb-4">{t('product.taxAndShipping')}</p>
+            <div className="mb-6 rounded-lg border border-yellow-500/30 bg-gray-900 p-4 text-sm text-gray-200 space-y-2">
+              <p><strong className="text-yellow-400">UK price split:</strong> Sizes 4–6 £49.99 · Adults 7–11 £53.99 · Personalised name or number £61.98 · Name + number £68.98.</p>
+              <p>★★★★★ Trustpilot 4.9/5 · 85 reviews · Google Great — Top Quality Store (Dec 2026).</p>
+              <p>Worldwide shipping from Manchester. Delivery and returns are confirmed at checkout; see <Link className="text-yellow-400 underline" to="/return-policy">returns policy</Link>.</p>
+              <details><summary className="cursor-pointer font-bold text-white">Size help — measure before you buy</summary><p className="mt-2">Measure from wrist crease to middle-fingertip and around the palm. Between sizes or unsure? Message SIZE on WhatsApp business +44 7518 368664 and we will help choose.</p></details>
+              <a className="inline-block font-bold text-green-400 underline" href="https://wa.me/447518368664?text=SIZE" target="_blank" rel="noreferrer">WhatsApp SIZE help</a>
+            </div>
 
             <div className="space-y-6 mb-8">
               {options.map((option) => {
@@ -800,6 +813,7 @@ const ProductPage = () => {
           dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
         />
       </div>
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-yellow-500/30 bg-gray-950/95 p-3 md:hidden"><Button onClick={handleAddToCart} disabled={addButtonDisabled} className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-6 disabled:bg-gray-600">{formatPrice(primaryPrice, primaryCurrency)} · {cartItem ? 'Update Cart' : selectedVariant?.availableForSale ? 'Add to Cart' : 'Sold Out'}</Button></div>
       <YouMayAlsoLike currentProductHandle={handle} />
     </>
   );

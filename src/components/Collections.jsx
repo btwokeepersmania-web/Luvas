@@ -37,8 +37,10 @@ const Collections = () => {
 
         {error && !loading && (
           <div className="text-center text-red-400 text-lg p-8 bg-red-900/20 rounded-lg">
-             <p>{t('collections.error.loadFailed')}</p>
-             <p className="text-sm text-red-300 mt-2">{error}</p>
+             <p className="font-bold text-white">Aqua · Fauna · Mico</p>
+             <p className="text-sm text-gray-300 mt-2">Sizes 4–6 £49.99 · Adults 7–11 £53.99 · Personalised £61.98 / £68.98</p>
+             <p className="text-sm text-gray-300 mt-2">Trustpilot 4.9/5 · 85 reviews · Google Great — Top Quality Store (Dec 2026)</p>
+             <div className="mt-4 flex justify-center gap-3"><Button onClick={() => window.location.reload()} className="bg-yellow-500 text-black hover:bg-yellow-600">Retry</Button><Link to="/shop"><Button variant="outline" className="border-yellow-500 text-yellow-400">Shop gloves</Button></Link></div>
           </div>
         )}
 

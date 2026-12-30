@@ -34,7 +34,7 @@ export const fetchProducts = async (fetcher) => {
               }
             }
             options { name values }
-            variants(first: 250) {
+            variants(first: 100) {
               edges {
                 node {
                   id
@@ -52,7 +52,7 @@ export const fetchProducts = async (fetcher) => {
       }
     }
   `;
-  const data = await fetcher(query, { first: 250 });
+  const data = await fetcher(query, { first: 24 });
   const filteredEdges = data.products.edges.filter(({ node }) => !HIDDEN_HANDLES.includes(node.handle));
   return formatProducts(filteredEdges);
 };
@@ -87,7 +87,7 @@ export const fetchProductByHandle = async (fetcher, handle) => {
           }
         }
         options(first: 3) { id name values }
-        variants(first: 250) { edges { node { id title availableForSale quantityAvailable price { amount currencyCode } compareAtPrice { amount currencyCode } image { id url altText } selectedOptions { name value } } } }
+        variants(first: 100) { edges { node { id title availableForSale quantityAvailable price { amount currencyCode } compareAtPrice { amount currencyCode } image { id url altText } selectedOptions { name value } } } }
       }
     }
   `;

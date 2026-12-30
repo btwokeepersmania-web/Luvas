@@ -73,7 +73,7 @@ export const fetchCollectionProducts = async (fetcher, collectionId) => {
               productType
               images(first: 5) { edges { node { url altText } } }
               options { name values }
-              variants(first: 250) {
+              variants(first: 100) {
                 edges {
                   node {
                     id
@@ -92,7 +92,7 @@ export const fetchCollectionProducts = async (fetcher, collectionId) => {
       }
     }
   `;
-  const data = await fetcher(query, { id: collectionId, first: 250 });
+  const data = await fetcher(query, { id: collectionId, first: 24 });
   if (data && data.collection && Array.isArray(data.collection.products?.edges)) {
     const filteredEdges = data.collection.products.edges.filter(({ node }) => !HIDDEN_HANDLES.includes(node.handle));
     return formatProducts(filteredEdges);
